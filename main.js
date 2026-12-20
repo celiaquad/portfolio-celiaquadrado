@@ -107,7 +107,10 @@ const SERIES = {
     { key:'port-4', title:'Portrait 03', num:'03', year:'2025 — 2026', desc:'', slides:[{file:'portrait-04.webp', specs:'2025 — 2026'}]},
     { key:'port-5', title:'Portrait 04', num:'04', year:'2025 — 2026', desc:'', slides:[{file:'portrait-05.webp', specs:'2025 — 2026'}]},
     { key:'port-2', title:'Portrait 05', num:'05', year:'2025 — 2026', desc:'', slides:[{file:'portrait-02.webp', specs:'2025 — 2026'}]},
-    { key:'port-3', title:'Portrait 06', num:'06', year:'2025 — 2026', desc:'', slides:[{file:'portrait-03.webp', specs:'2025 — 2026'}]}
+    { key:'port-3', title:'Portrait 06', num:'06', year:'2025 — 2026', desc:'', slides:[{file:'portrait-03.webp', specs:'2025 — 2026'}]},
+    { key:'port-7', title:'Portrait professionnel 01', num:'07', year:'2026', pro:true, desc:'', slides:[{file:'portrait-07.webp', specs:'Portrait professionnel (CV, LinkedIn) — couleur — décembre 2026'}]},
+    { key:'port-8', title:'Portrait professionnel 02', num:'08', year:'2026', pro:true, desc:'', slides:[{file:'portrait-08.webp', specs:'Portrait professionnel (CV, LinkedIn) — noir et blanc — décembre 2026'}]},
+    { key:'port-9', title:'Portrait professionnel 03', num:'09', year:'2026', pro:true, desc:'', slides:[{file:'portrait-09.webp', specs:'Portrait professionnel en situation — noir et blanc — décembre 2026'}]}
   ],
   // Ateliers : jamais de visage reconnaissable sans autorisation écrite
   mediation: [
@@ -195,7 +198,7 @@ const gridHost = document.getElementById('grid-portraits');
 SERIES.portraits.forEach(p => {
   const b = document.createElement('button');
   b.type = 'button';
-  b.className = 'cell';
+  b.className = p.pro ? 'cell pro' : 'cell';
   const thumb = p.slides[0].file.replace(/\.webp$/, '-800.webp'); // vignette 800 px pour la grille
   b.innerHTML = `<div class="media-wrap"></div><span class="idx">${p.num}</span>`;
   b.firstChild.appendChild(mediaEl(thumb, p.title + ' — portrait photographique, Célia Quadrado, photographe à Lyon'));
