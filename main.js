@@ -1,3 +1,4 @@
+/* Après chaque modification de ce fichier, changer le numéro ?v= de main.js dans index.html (sinon les navigateurs gardent l'ancienne version). */
 /* ============================================================
    SERIES — contenu des galeries (identique à la version précédente).
    Nomme tes fichiers exactement comme la valeur "file" et dépose-les
