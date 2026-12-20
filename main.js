@@ -107,6 +107,31 @@ const SERIES = {
     { key:'port-5', title:'Portrait 04', num:'04', year:'2025 — 2026', desc:'', slides:[{file:'portrait-05.webp', specs:'2025 — 2026'}]},
     { key:'port-2', title:'Portrait 05', num:'05', year:'2025 — 2026', desc:'', slides:[{file:'portrait-02.webp', specs:'2025 — 2026'}]},
     { key:'port-3', title:'Portrait 06', num:'06', year:'2025 — 2026', desc:'', slides:[{file:'portrait-03.webp', specs:'2025 — 2026'}]}
+  ],
+  // Ateliers : jamais de visage reconnaissable sans autorisation écrite
+  mediation: [
+    { key:'med-1', title:"Fête de la science", num:'01', year:'2026',
+      desc:"En octobre 2026, un atelier cyanotype proposé au public de la Fête de la science, à Lyon, avec le master Études et Créations Photographiques de l'Université Lumière Lyon 2. Six vues anciennes de la place Bellecour, conservées aux Archives municipales de Lyon, ont été inversées puis imprimées sur transparent. Chaque participant enduit sa feuille, choisit un négatif, y ajoute des végétaux et réalise son propre tirage : une manière de faire passer l'archive d'une main à l'autre.",
+      slides:[
+        {file:'fete-de-la-science-01.webp', specs:"Enduction du papier — Fête de la science, Lyon, octobre 2026"},
+        {file:'fete-de-la-science-02.webp', specs:"Autour de la table — Fête de la science, Lyon, octobre 2026"},
+        {file:'fete-de-la-science-03.webp', specs:"Le matériel et les négatifs d'archives — Fête de la science, Lyon, octobre 2026"},
+        {file:'fete-de-la-science-04.webp', specs:"Tirages en cours d'exposition — Fête de la science, Lyon, octobre 2026"}
+      ]},
+    { key:'med-2', title:'Résidence à Varagnes', num:'02', year:'2026',
+      desc:"En avril 2026, à l'occasion du bicentenaire de la photographie, une semaine de résidence consacrée aux techniques anciennes. J'y ai coanimé des ateliers autour du cyanotype, de l'anthotype et du photogramme. Tout commence par une balade : on cueille, on observe, on choisit les plantes qui iront bien ensemble. Puis on broie, on enduit le papier, on compose, on expose au soleil, et l'image apparaît. Une photographie sans appareil, que chacun peut refaire chez soi.",
+      slides:[
+        {file:'varagnes-01.webp', specs:"La cueillette — Varagnes, avril 2026"},
+        {file:'varagnes-02.webp', specs:"Plantes pilées pour l'anthotype — Varagnes, avril 2026"},
+        {file:'varagnes-03.webp', specs:"Composition avec les plantes — Varagnes, avril 2026"},
+        {file:'varagnes-04.webp', specs:"Enduction du papier — Varagnes, avril 2026"},
+        {file:'varagnes-05.webp', specs:"Composition : négatif et végétaux — Varagnes, avril 2026"},
+        {file:'varagnes-06.webp', specs:"Anthotypes — Varagnes, avril 2026"},
+        {file:'varagnes-07.webp', specs:"Cyanotypes au soleil — Varagnes, avril 2026"},
+        {file:'varagnes-08.webp', specs:"Rinçage des cyanotypes — Varagnes, avril 2026"},
+        {file:'varagnes-09.webp', specs:"Séchage des cyanotypes — Varagnes, avril 2026"},
+        {file:'varagnes-10.webp', specs:"Séchage des photogrammes — Varagnes, avril 2026"}
+      ]}
   ]
 };
 
@@ -146,7 +171,7 @@ function preloadFile(file){
   new Image().src = 'images/' + file;
 }
 
-/* ---------------- Lignes de séries (Rue / Expérimental) ---------------- */
+/* ---------------- Lignes de séries (Rue / Expérimental / Médiation) ---------------- */
 function buildRows(list, host){
   list.forEach(it => {
     const b = document.createElement('button');
@@ -162,6 +187,7 @@ function buildRows(list, host){
 }
 buildRows(SERIES.rue, document.getElementById('list-rue'));
 buildRows(SERIES.experimental, document.getElementById('list-exp'));
+buildRows(SERIES.mediation, document.getElementById('list-med'));
 
 /* ---------------- Grille portraits ---------------- */
 const gridHost = document.getElementById('grid-portraits');
