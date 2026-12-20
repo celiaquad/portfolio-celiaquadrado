@@ -112,7 +112,7 @@ const SERIES = {
   // Ateliers : jamais de visage reconnaissable sans autorisation écrite
   mediation: [
     { key:'med-1', title:"Fête de la science", num:'01', year:'2026',
-      desc:"En octobre 2026, un atelier cyanotype proposé au public de la Fête de la science, à Lyon, avec le master Études et Créations Photographiques de l'Université Lumière Lyon 2. Six vues anciennes de la place Bellecour, conservées aux Archives municipales de Lyon, ont été inversées puis imprimées sur transparent. Chaque participant enduit sa feuille, choisit un négatif, y ajoute des végétaux et réalise son propre tirage : une manière de faire passer l'archive d'une main à l'autre.",
+      desc:"En octobre 2026, un atelier cyanotype proposé au public de la Fête de la science, à Lyon, avec le master Études et Créations Photographiques de l'Université Lumière Lyon 2. Des vues anciennes de Lyon, conservées aux Archives municipales de Lyon, ont été inversées puis imprimées sur transparent. Chaque participant enduit sa feuille, choisit un négatif, y ajoute des végétaux et réalise son propre tirage : une manière de faire passer l'archive d'une main à l'autre.",
       slides:[
         {file:'fete-de-la-science-01.webp', specs:"Enduction du papier — Fête de la science, Lyon, octobre 2026"},
         {file:'fete-de-la-science-02.webp', specs:"Autour de la table — Fête de la science, Lyon, octobre 2026"},
