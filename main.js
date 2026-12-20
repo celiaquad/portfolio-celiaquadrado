@@ -110,7 +110,7 @@ const SERIES = {
     { key:'port-3', title:'Portrait 06', num:'06', year:'2025 — 2026', desc:'', slides:[{file:'portrait-03.webp', specs:'2025 — 2026'}]},
     { key:'port-8', title:'Portrait professionnel 01', num:'07', year:'2026', pro:true, desc:'', slides:[{file:'portrait-08.webp', specs:'Portrait professionnel (CV, LinkedIn) — noir et blanc — décembre 2026'}]},
     { key:'port-7', title:'Portrait professionnel 02', num:'08', year:'2026', pro:true, desc:'', slides:[{file:'portrait-07.webp', specs:'Portrait professionnel (CV, LinkedIn) — couleur — décembre 2026'}]},
-    { key:'port-9', title:'Portrait professionnel 03', num:'09', year:'2026', pro:true, desc:'', slides:[{file:'portrait-09.webp', specs:'Portrait professionnel en situation — noir et blanc — décembre 2026'}]}
+    { key:'port-10', title:'Portrait professionnel 03', num:'09', year:'2026', pro:true, desc:'', slides:[{file:'portrait-10.webp', specs:'Portrait professionnel en situation — noir et blanc — décembre 2026'}]}
   ],
   // Ateliers : jamais de visage reconnaissable sans autorisation écrite
   mediation: [
