@@ -102,15 +102,15 @@ const SERIES = {
       slides:[{file:'chair.webp', specs:'Chair pelliculaire dans verre — 2023'}]}
   ],
   portraits: [
+    { key:'port-8', title:'Portrait professionnel 01', num:'01', year:'2026', pro:true, alt:'Portrait professionnel en noir et blanc, regard tourné vers la fenêtre, bras croisés, lumière naturelle', desc:'', slides:[{file:'portrait-08.webp', specs:'Portrait professionnel (CV, LinkedIn) — noir et blanc — décembre 2026'}]},
+    { key:'port-7', title:'Portrait professionnel 02', num:'02', year:'2026', pro:true, alt:'Portrait professionnel en couleur, gros plan souriant, fond beige, lumière naturelle et flash cobra en réflexion au plafond', desc:'', slides:[{file:'portrait-07.webp', specs:'Portrait professionnel (CV, LinkedIn) — couleur — décembre 2026'}]},
+    { key:'port-10', title:'Portrait professionnel 03', num:'03', year:'2026', pro:true, alt:'Portrait professionnel en noir et blanc, assise à une table avec un carnet et un stylo, lumière naturelle et flash indirect', desc:'', slides:[{file:'portrait-10.webp', specs:'Portrait professionnel en situation — noir et blanc — décembre 2026'}]},
     { key:'port-1', title:'Portrait 01', num:'01', year:'2025 — 2026', desc:'', slides:[{file:'portrait-01.webp', specs:'2025 — 2026'}]},
     { key:'port-6', title:'Autoportrait 02', num:'02', year:'2025 — 2026', desc:'', slides:[{file:'portrait-06.webp', specs:'2025 — 2026'}]},
     { key:'port-4', title:'Portrait 03', num:'03', year:'2025 — 2026', desc:'', slides:[{file:'portrait-04.webp', specs:'2025 — 2026'}]},
     { key:'port-5', title:'Portrait 04', num:'04', year:'2025 — 2026', desc:'', slides:[{file:'portrait-05.webp', specs:'2025 — 2026'}]},
     { key:'port-2', title:'Portrait 05', num:'05', year:'2025 — 2026', desc:'', slides:[{file:'portrait-02.webp', specs:'2025 — 2026'}]},
-    { key:'port-3', title:'Portrait 06', num:'06', year:'2025 — 2026', desc:'', slides:[{file:'portrait-03.webp', specs:'2025 — 2026'}]},
-    { key:'port-8', title:'Portrait professionnel 01', num:'07', year:'2026', pro:true, desc:'', slides:[{file:'portrait-08.webp', specs:'Portrait professionnel (CV, LinkedIn) — noir et blanc — décembre 2026'}]},
-    { key:'port-7', title:'Portrait professionnel 02', num:'08', year:'2026', pro:true, desc:'', slides:[{file:'portrait-07.webp', specs:'Portrait professionnel (CV, LinkedIn) — couleur — décembre 2026'}]},
-    { key:'port-10', title:'Portrait professionnel 03', num:'09', year:'2026', pro:true, desc:'', slides:[{file:'portrait-10.webp', specs:'Portrait professionnel en situation — noir et blanc — décembre 2026'}]}
+    { key:'port-3', title:'Portrait 06', num:'06', year:'2025 — 2026', desc:'', slides:[{file:'portrait-03.webp', specs:'2025 — 2026'}]}
   ],
   // Ateliers : jamais de visage reconnaissable sans autorisation écrite
   mediation: [
@@ -195,15 +195,16 @@ buildRows(SERIES.mediation, document.getElementById('list-med'));
 
 /* ---------------- Grille portraits ---------------- */
 const gridHost = document.getElementById('grid-portraits');
+const gridPro = document.getElementById('grid-pro');
 SERIES.portraits.forEach(p => {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = p.pro ? 'cell pro' : 'cell';
   const thumb = p.slides[0].file.replace(/\.webp$/, '-800.webp'); // vignette 800 px pour la grille
   b.innerHTML = `<div class="media-wrap"></div><span class="idx">${p.num}</span>`;
-  b.firstChild.appendChild(mediaEl(thumb, p.title + ' — portrait photographique, Célia Quadrado, photographe à Lyon'));
+  b.firstChild.appendChild(mediaEl(thumb, p.alt || p.title + ' — portrait photographique, Célia Quadrado, photographe à Lyon'));
   b.addEventListener('click', () => openLb(p, 0));
-  gridHost.appendChild(b);
+  (p.pro ? gridPro : gridHost).appendChild(b);
 });
 
 /* ---------------- Lightbox ---------------- */
@@ -249,7 +250,7 @@ function renderLb(){
   document.getElementById('lb-title').textContent = current.title;
   document.getElementById('lb-title2').textContent = current.title;
   document.getElementById('lb-count').textContent = multi ? (index + 1) + ' / ' + current.slides.length : '';
-  const alt = current.title + (multi ? ', image ' + (index + 1) + ' sur ' + current.slides.length : '') + ' — Célia Quadrado, photographe à Lyon';
+  const alt = current.alt || current.title + (multi ? ', image ' + (index + 1) + ' sur ' + current.slides.length : '') + ' — Célia Quadrado, photographe à Lyon';
   document.getElementById('lb-media').replaceChildren(mediaEl(s.file, alt, {lightbox:true}));
   document.getElementById('lb-specs').textContent = s.specs;
   document.getElementById('lb-desc').textContent = current.desc || '';
